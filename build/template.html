@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo defender el proyecto ante el jurado — vídeo animado</title>
+<style>
+  :root{
+    --bg0:#070b18; --bg1:#0c1330; --ink:#eaf0ff; --dim:#9aa7c7;
+    --cyan:#3fd6ff; --amber:#ffc24b; --pink:#ff6b9d; --green:#4be3a4;
+    --card:rgba(255,255,255,.05); --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(1200px 700px at 50% -10%, #16204d 0%, var(--bg0) 60%) var(--bg0);
+    color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  #wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  #stageBox{
+    position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);
+    background:linear-gradient(160deg,#0b1230 0%,#0a0f24 55%,#090d1d 100%);
+    border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  /* ---------- scenes ---------- */
+  .scene{
+    position:absolute;inset:0;padding:56px 70px 92px;
+    opacity:0;visibility:hidden;transition:opacity .45s ease;
+    display:flex;flex-direction:column;
+  }
+  .scene.active{opacity:1;visibility:visible}
+  .kick{font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:10px}
+  .scene.active .kick{animation:fadeDown .6s .05s both}
+  h1{font-size:64px;line-height:1.08;font-weight:800}
+  h2{font-size:42px;line-height:1.1;font-weight:800;margin-bottom:6px}
+  .scene.active h1,.scene.active h2{animation:fadeDown .7s .1s both}
+  .sub{color:var(--dim);font-size:20px;margin-top:10px;max-width:900px}
+  .scene.active .sub{animation:fadeDown .7s .25s both}
+  .cap{
+    position:absolute;left:0;right:0;bottom:76px;text-align:center;
+    font-size:17px;color:#c6d2f2;background:rgba(5,8,20,.55);
+    padding:8px 24px;letter-spacing:.02em;
+  }
+  .scene.active .cap{animation:fadeUp .6s .4s both}
+  /* ---------- generic bits ---------- */
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+    font-size:16px;font-weight:600;color:var(--ink);
+  }
+  .chip b{color:var(--amber)}
+  .chip.c b{color:var(--cyan)} .chip.g b{color:var(--green)} .chip.p b{color:var(--pink)}
+  .chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .scene.active .chips .chip{animation:popIn .5s both}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-items:center;min-height:0}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px;display:flex;flex-direction:column;gap:10px;
+  }
+  .panel h3{font-size:20px;font-weight:700;color:var(--cyan)}
+  .panel .big{font-size:34px;font-weight:800}
+  svg{display:block;max-width:100%}
+  svg text{font-family:inherit}
+  /* ---------- keyframes ---------- */
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+  @keyframes drift{to{transform:translateX(-120px)}}
+  @keyframes driftR{to{transform:translateX(120px)}}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @keyframes ringGrow{from{transform:scale(.2);opacity:.8}to{transform:scale(1.6);opacity:0}}
+  @keyframes drawIn{to{stroke-dashoffset:0}}
+  @keyframes fadeCut{0%,100%{opacity:1}50%{opacity:.4}}
+  @keyframes slideR{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes sweep{from{width:0}to{width:100%}}
+  .scene.active .draw{animation:drawIn 1.8s .8s both}
+  .scene.active li.hb{animation:slideR .5s both}
+  /* per-scene stagger helpers */
+  .scene.active .st1{animation-delay:.15s}.scene.active .st2{animation-delay:.55s}
+  .scene.active .st3{animation-delay:.95s}.scene.active .st4{animation-delay:1.35s}
+  .scene.active .st5{animation-delay:1.75s}.scene.active .st6{animation-delay:2.15s}
+  .scene.active .st7{animation-delay:2.55s}.scene.active .st8{animation-delay:2.95s}
+  .scene.active .st9{animation-delay:3.35s}
+  /* ---------- scene 1 : portada ---------- */
+  .s-title{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .s-title h1{
+    font-size:74px;max-width:1000px;
+    background:linear-gradient(90deg,#7fd8ff,#fff 40%,#ffd479);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .rings{position:absolute;left:50%;top:46%;width:520px;height:520px;transform:translate(-50%,-50%);pointer-events:none}
+  .rings i{position:absolute;inset:0;border:2px solid var(--cyan);border-radius:50%;opacity:0}
+  .scene.active .rings i{animation:ringGrow 3.2s linear infinite}
+  .scene.active .rings i:nth-child(2){animation-delay:1.05s}
+  .scene.active .rings i:nth-child(3){animation-delay:2.1s}
+  .rings i:nth-child(2){border-color:var(--amber)} .rings i:nth-child(3){border-color:var(--pink)}
+  .s-title .chips{justify-content:center}
+  /* ---------- waves util ---------- */
+  .wave-clip{overflow:hidden}
+  .wave-run{animation:drift 1.6s linear infinite}
+  .wave-run.fast{animation-duration:.8s}
+  /* ---------- scene 5 : stats grid ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1;align-content:center}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 16px;text-align:center;
+  }
+  .stat .v{font-size:30px;font-weight:800;color:var(--amber)}
+  .stat .k{font-size:14.5px;color:var(--dim);margin-top:6px;line-height:1.3}
+  .scene.active .stat{animation:popIn .55s both}
+  /* ---------- scene 8 : timeline ---------- */
+  .tl{display:flex;gap:10px;flex:1;align-items:center}
+  .tl .seg{border-radius:14px;padding:18px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden}
+  .tl .seg h4{font-size:19px}.tl .seg p{font-size:14px;color:rgba(255,255,255,.75)}
+  .tl .seg .min{font-size:13px;color:rgba(255,255,255,.6);letter-spacing:.06em}
+  .tl .seg::after{content:"";position:absolute;left:0;bottom:0;height:5px;background:#fff;opacity:.65;width:0}
+  .scene.active .tl .seg::after{animation:sweep 1.4s ease-out both}
+  .scene.active .tl .seg{animation:slideR .6s both}
+  /* ---------- scene 12 : error list ---------- */
+  .errs{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;flex:1;align-content:center}
+  .err{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .err .x{color:var(--pink);font-weight:900;font-size:20px;line-height:1.2}
+  .err span{font-size:16.5px;color:#dbe4ff}
+  .scene.active .err{animation:slideR .5s both}
+  /* ---------- scene 13 : checklist ---------- */
+  .checks{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;max-width:820px}
+  .check{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-size:18px}
+  .check i{width:26px;height:26px;border-radius:8px;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;color:var(--green);font-style:normal;font-weight:900;font-size:15px}
+  .scene.active .check{animation:slideR .5s both}
+  .final{
+    margin-top:16px;font-size:26px;font-weight:800;text-align:center;
+    color:var(--amber);
+  }
+  .scene.active .final{animation:popIn .8s 2.4s both}
+  /* ---------- bubbles ---------- */
+  .bubbles{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;max-width:900px}
+  .bub{max-width:78%;padding:16px 20px;border-radius:16px;font-size:18px;line-height:1.45}
+  .bub.q{align-self:flex-start;background:#1a2450;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .bub.a{align-self:flex-end;background:#123a33;border:1px solid rgba(75,227,164,.4);border-bottom-right-radius:4px}
+  .bub.q::before{content:"JURADO";display:block;font-size:11px;letter-spacing:.2em;color:var(--dim);margin-bottom:6px}
+  .bub.a::before{content:"EQUIPO";display:block;font-size:11px;letter-spacing:.2em;color:var(--green);margin-bottom:6px}
+  .scene.active .bub{animation:popIn .55s both}
+  /* ---------- player chrome ---------- */
+  #chrome{
+    position:absolute;left:0;right:0;bottom:0;height:64px;
+    display:flex;align-items:center;gap:14px;padding:0 18px;
+    background:linear-gradient(0deg,rgba(3,5,12,.92),rgba(3,5,12,.55) 70%,transparent);
+    z-index:20;
+  }
+  #chrome button{
+    background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);
+    width:40px;height:40px;border-radius:10px;font-size:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:background .2s;
+  }
+  #chrome button:hover{background:rgba(255,255,255,.18)}
+  #bar{flex:1;height:8px;background:rgba(255,255,255,.12);border-radius:99px;cursor:pointer;position:relative}
+  #barFill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber));border-radius:99px}
+  #time{font-size:13px;color:var(--dim);min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+  #dots{display:flex;gap:5px}
+  #dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:background .2s}
+  #dots i.on{background:var(--cyan)}
+  #start{
+    position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:22px;
+    align-items:center;justify-content:center;background:rgba(5,8,18,.82);backdrop-filter:blur(4px);
+    cursor:pointer;text-align:center;
+  }
+  #start .playBtn{
+    width:110px;height:110px;border-radius:50%;border:2px solid var(--cyan);
+    background:rgba(63,214,255,.12);color:var(--cyan);font-size:42px;
+    display:flex;align-items:center;justify-content:center;
+    animation:pulse 2s ease-in-out infinite;
+  }
+  #start h3{font-size:30px;font-weight:800}
+  #start p{color:var(--dim);font-size:16px;max-width:640px;line-height:1.5}
+  .hidden{display:none!important}
+  #sceneTag{position:absolute;top:18px;right:22px;font-size:13px;color:var(--dim);letter-spacing:.14em;z-index:15}
+  .foot{position:absolute;top:20px;left:26px;font-size:12.5px;color:rgba(255,255,255,.35);letter-spacing:.18em;text-transform:uppercase;z-index:15}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stageBox">
+    <div class="foot">Exporecerca · Física del WiFi</div>
+    <div id="sceneTag">ESCENA 1 / 13</div>
+
+    <!-- 1 · PORTADA -->
+    <section class="scene" data-cap="Guía animada a partir del documento «Cómo defender el proyecto ante el jurado»">
+      <div class="rings"><i></i><i></i><i></i></div>
+      <div class="s-title">
+        <h1>Cómo defender el proyecto<br>ante el jurado</h1>
+        <p class="sub" style="text-align:center">10 minutos · 4 personas · 1 idea que el jurado debe recordar</p>
+        <div class="chips">
+          <span class="chip c st2"><b>2,4 GHz</b> λ = 123 mm</span>
+          <span class="chip p st3"><b>5 GHz</b> λ = 58 mm</span>
+          <span class="chip g st4"><b>1 idea</b> medir · entender · usar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · LA IDEA ESENCIAL -->
+    <section class="scene" data-cap="El jurado se tiene que ir con una sola frase. Todo lo demás la apoya.">
+      <div class="kick">La idea esencial</div>
+      <h2>Un hueco deja pasar una onda <span style="color:var(--cyan)">solo si cabe</span></h2>
+      <div class="grid2">
+        <div class="panel st1">
+          <h3>El fenómeno</h3>
+          <svg viewBox="0 0 460 210" width="100%">
+            <defs>
+              <clipPath id="clipL"><rect x="0" y="0" width="150" height="210"/></clipPath>
+              <clipPath id="clipR"><rect x="310" y="0" width="150" height="210"/></clipPath>
+            </defs>
+            <g clip-path="url(#clipL)">
+              <g class="wave-run"><path d="M0,105 q20,-38 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0" fill="none" stroke="#3fd6ff" stroke-width="4"/></g>
+            </g>
+            <g clip-path="url(#clipR)">
+              <g class="wave-run"><path d="M0,105 q20,-38 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0" fill="none" stroke="#3fd6ff" stroke-width="4" transform="translate(310,0)"/></g>
+            </g>
+            <rect x="150" y="0" width="55" height="210" fill="#2a3560"/>
+            <rect x="265" y="0" width="45" height="210" fill="#2a3560"/>
+            <text x="230" y="195" fill="#9aa7c7" font-size="13" text-anchor="middle">hueco &gt; λ/2 → pasa</text>
+            <path d="M205,105 L255,105" stroke="#4be3a4" stroke-width="3" marker-end="url(#arrG)"/>
+            <defs><marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#4be3a4"/></marker></defs>
+          </svg>
+        </div>
+        <div class="panel st3">
+          <h3>La aplicación</h3>
+          <svg viewBox="0 0 460 210" width="100%">
+            <rect x="40" y="40" width="380" height="150" rx="10" fill="#1a2450" stroke="#3a4780"/>
+            <g fill="#3fd6ff" opacity=".5">
+              <path d="M285 60 l16 16 M285 76 l16 -16 M316 60 l16 16 M316 76 l16 -16 M347 60 l16 16 M347 76 l16 -16"/>
+              <path d="M285 90 l16 16 M285 106 l16 -16 M316 90 l16 16 M316 106 l16 -16 M347 90 l16 16 M347 106 l16 -16"/>
+            </g>
+            <g class="wave-run fast"><path d="M0,120 q15,-24 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#ffc24b" stroke-width="3.5"/></g>
+            <rect x="240" y="55" width="8" height="130" fill="#0c1330"/>
+            <text x="285" y="42" fill="#ffc24b" font-size="14" font-weight="700">2,4 GHz queda dentro</text>
+            <text x="100" y="42" fill="#3fd6ff" font-size="14" font-weight="700">WiFi</text>
+            <text x="230" y="205" fill="#9aa7c7" font-size="13" text-anchor="middle">panal medido · entendido · usado</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · LA PREGUNTA -->
+    <section class="scene" data-cap="Dos ondas, un mismo metal: 123 mm frente a 58 mm.">
+      <div class="kick">La pregunta de partida</div>
+      <h2>¿Por qué un mismo metal frena unas ondas<br>y deja pasar otras?</h2>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
+        <div class="panel st1" style="flex-direction:row;align-items:center;gap:18px">
+          <span class="chip c" style="flex-shrink:0"><b>2,4 GHz</b></span>
+          <svg viewBox="0 0 700 60" width="100%" class="wave-clip">
+            <g class="wave-run"><path d="M0,30 q30,-26 60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0" fill="none" stroke="#ffc24b" stroke-width="4"/></g>
+          </svg>
+          <span class="chip c" style="flex-shrink:0">λ = <b>123 mm</b></span>
+        </div>
+        <div class="panel st3" style="flex-direction:row;align-items:center;gap:18px">
+          <span class="chip p" style="flex-shrink:0"><b>5 GHz</b></span>
+          <svg viewBox="0 0 700 60" width="100%" class="wave-clip">
+            <g class="wave-run fast"><path d="M0,30 q15,-26 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#ff6b9d" stroke-width="4"/></g>
+          </svg>
+          <span class="chip p" style="flex-shrink:0">λ = <b>58 mm</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · CAJA Y TUBOS -->
+    <section class="scene" data-cap="Parte 1 · a > λ/2 pasa; si no cabe, la onda evanescente se apaga en el tubo.">
+      <div class="kick">Parte 1 · Caja y tubos (3 min)</div>
+      <h2>El hueco frente a la longitud de onda</h2>
+      <div class="grid2">
+        <div class="panel st1">
+          <h3>Hueco: pasa si a &gt; λ/2</h3>
+          <svg viewBox="0 0 460 190" width="100%">
+            <rect x="130" y="10" width="50" height="170" fill="#2a3560"/>
+            <rect x="255" y="10" width="45" height="170" fill="#2a3560"/>
+            <g class="wave-run"><path d="M0,95 q22,-32 44,0 t44,0 t44,0 t44,0 t44,0 t44,0 t44,0 t44,0 t44,0 t44,0" fill="none" stroke="#3fd6ff" stroke-width="4"/></g>
+            <text x="215" y="180" fill="#9aa7c7" font-size="13" text-anchor="middle">frontera: 61 mm · 29 mm</text>
+          </svg>
+        </div>
+        <div class="panel st3">
+          <h3>Tubo: la onda se apaga</h3>
+          <svg viewBox="0 0 460 190" width="100%">
+            <rect x="30" y="25" width="400" height="140" rx="8" fill="none" stroke="#3a4780" stroke-width="3"/>
+            <g class="wave-run"><path d="M0,95 q22,-32 44,0 t44,0 t44,0 t44,0 t44,0 t44,0 t44,0 t44,0 t44,0 t44,0" fill="none" stroke="#ffc24b" stroke-width="4" opacity=".9"/></g>
+            <rect x="30" y="25" width="400" height="140" rx="8" fill="url(#fadeGrad)"/>
+            <defs>
+              <linearGradient id="fadeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0c1330" stop-opacity="0"/>
+                <stop offset=".7" stop-color="#0c1330" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#0c1330" stop-opacity=".97"/>
+              </linearGradient>
+            </defs>
+            <text x="230" y="182" fill="#9aa7c7" font-size="13" text-anchor="middle">0,59 dB/mm · onda evanescente</text>
+          </svg>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip g st5">SE en tubo 37 mm: <b>± dB medidos</b> frente a 0,59 previstos</span>
+        <span class="chip c st6">Rango dinámico de la caja <b>&gt; 40 dB</b> · σ &lt; 1 dB</span>
+      </div>
+    </section>
+
+    <!-- 5 · NÚMEROS -->
+    <section class="scene" data-cap="Los valores que todo el equipo lleva de memoria (completad la columna de lo medido).">
+      <div class="kick">De memoria</div>
+      <h2>Los números que todo el equipo sabe</h2>
+      <div class="stats">
+        <div class="stat st1"><div class="v">123 / 58 mm</div><div class="k">λ a 2,4 GHz y a 5 GHz</div></div>
+        <div class="stat st2"><div class="v">61 / 29 mm</div><div class="k">frontera de paso (a = λ/2)</div></div>
+        <div class="stat st3"><div class="v">0,59 dB/mm</div><div class="k">atenuación en el tubo de 37 mm</div></div>
+        <div class="stat st4"><div class="v">&gt; 40 dB</div><div class="k">rango dinámico de la caja</div></div>
+        <div class="stat st5"><div class="v">&lt; 1 dB</div><div class="k">repetibilidad del medidor (σ)</div></div>
+        <div class="stat st6"><div class="v">1</div><div class="k">pendiente de Malus (P/P₀ vs cos²θ)</div></div>
+        <div class="stat st7"><div class="v">0,25 · P₀</div><div class="k">con tres rejillas</div></div>
+        <div class="stat st8"><div class="v">≈ 20 dB</div><div class="k">selectividad del panal, fondo 40 mm</div></div>
+      </div>
+    </section>
+
+    <!-- 6 · REJILLA -->
+    <section class="scene" data-cap="Parte 2 · el WiFi se polariza como la luz; celdas cuadradas frenan las dos polarizaciones.">
+      <div class="kick">Parte 2 · Rejilla de alambre (2 min)</div>
+      <h2>El WiFi se polariza <span style="color:var(--pink)">como la luz</span></h2>
+      <div class="grid2">
+        <div class="panel st1">
+          <h3>Hilos paralelos al campo → se frena</h3>
+          <svg viewBox="0 0 460 180" width="100%">
+            <g stroke="#8fa0d6" stroke-width="4">
+              <line x1="180" y1="25" x2="180" y2="155"/><line x1="215" y1="25" x2="215" y2="155"/>
+              <line x1="250" y1="25" x2="250" y2="155"/><line x1="285" y1="25" x2="285" y2="155"/>
+            </g>
+            <g class="wave-run fast"><path d="M0,90 q13,-22 26,0 t26,0 t26,0 t26,0 t26,0 t26,0 t26,0" fill="none" stroke="#ffc24b" stroke-width="4"/></g>
+            <text x="355" y="60" fill="#ff6b9d" font-size="15" font-weight="700">✕ refleja</text>
+            <text x="355" y="130" fill="#9aa7c7" font-size="13">electrones a lo</text>
+            <text x="355" y="148" fill="#9aa7c7" font-size="13">largo del hilo</text>
+          </svg>
+        </div>
+        <div class="panel st3">
+          <h3>Ley de Malus: P/P₀ = cos²θ</h3>
+          <svg viewBox="0 0 460 180" width="100%">
+            <line x1="40" y1="150" x2="430" y2="150" stroke="#3a4780" stroke-width="2"/>
+            <line x1="40" y1="150" x2="40" y2="20" stroke="#3a4780" stroke-width="2"/>
+            <path d="M40,150 C150,150 280,20 420,20" fill="none" stroke="#4be3a4" stroke-width="4"
+                  pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="draw"/>
+            <text x="230" y="172" fill="#9aa7c7" font-size="13" text-anchor="middle">cos²θ · pendiente ≈ 1</text>
+            <text x="48" y="34" fill="#4be3a4" font-size="13">P/P₀</text>
+          </svg>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip p st5">Dos rejillas cruzadas: <b>nada</b></span>
+        <span class="chip g st6">+ una tercera a 45°: vuelve <b>0,25 · P₀</b></span>
+        <span class="chip c st7">→ por eso el filtro usa <b>celdas cuadradas</b></span>
+      </div>
+    </section>
+
+    <!-- 7 · EDIFICIO -->
+    <section class="scene" data-cap="Parte 3 · celdas de 41 mm, entre las dos fronteras (29–61 mm). Límites honestos.">
+      <div class="kick">Parte 3 · El edificio (3 min)</div>
+      <h2>El panal que no deja salir la «2G»</h2>
+      <div class="grid2">
+        <div class="panel st1">
+          <h3>Fachada de panal, celdas de 41 mm</h3>
+          <svg viewBox="0 0 460 190" width="100%">
+            <defs>
+              <pattern id="comb" width="42" height="36.4" patternUnits="userSpaceOnUse">
+                <path d="M10.5 0 L31.5 0 L42 18.2 L31.5 36.4 L10.5 36.4 L0 18.2 Z" fill="none" stroke="#3fd6ff" stroke-width="2.4"/>
+              </pattern>
+            </defs>
+            <rect x="130" y="15" width="200" height="160" fill="url(#comb)" stroke="#3a4780"/>
+            <g class="wave-run fast"><path d="M0,95 q15,-22 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#ffc24b" stroke-width="4"/></g>
+            <text x="230" y="183" fill="#ffc24b" font-size="13" text-anchor="middle">2,4 GHz: se apaga dentro (fondo 40 mm ≈ 20 dB)</text>
+          </svg>
+        </div>
+        <div class="panel st3">
+          <h3>5 GHz pasa</h3>
+          <svg viewBox="0 0 460 190" width="100%">
+            <rect x="130" y="15" width="200" height="160" fill="url(#comb)" opacity=".25"/>
+            <g class="wave-run fast"><path d="M0,95 q8,-14 16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0" fill="none" stroke="#ff6b9d" stroke-width="4"/></g>
+            <text x="230" y="183" fill="#ff6b9d" font-size="13" text-anchor="middle">selectividad ≈ 20 dB con 40 mm de fondo</text>
+          </svg>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip c st5">Celdas cuadradas <b>(rejilla)</b></span>
+        <span class="chip p st6">Con fondo <b>(tubos)</b></span>
+        <span class="chip g st7">No protege datos · frena el móvil · solo tapa lo que cubre</span>
+      </div>
+    </section>
+
+    <!-- 8 · ESTRUCTURA -->
+    <section class="scene" data-cap="Cada parte empieza con su pregunta y termina con su número medido.">
+      <div class="kick">Reparto</div>
+      <h2>La defensa en 10 minutos</h2>
+      <div class="tl">
+        <div class="seg st1" style="flex:1;background:#1a2450"><span class="min">0–1</span><h4>Pregunta</h4><p>Persona 1</p></div>
+        <div class="seg st2" style="flex:3;background:#152a54"><span class="min">1–4</span><h4>Caja y tubos</h4><p>Persona 1 · a &gt; λ/2</p></div>
+        <div class="seg st3" style="flex:2;background:#3a2a4f"><span class="min">4–6</span><h4>Rejilla</h4><p>Persona 2 · Malus</p></div>
+        <div class="seg st4" style="flex:3;background:#123a33"><span class="min">6–9</span><h4>Edificio</h4><p>Persona 3 · panal</p></div>
+        <div class="seg st5" style="flex:1;background:#3f3524"><span class="min">9–10</span><h4>Cierre</h4><p>Persona 4</p></div>
+      </div>
+      <p class="sub" style="text-align:center;width:100%">Quien no habla, maneja la demostración · frases puente entre partes · si el jurado pregunta, se responde y se retoma el guion</p>
+    </section>
+
+    <!-- 9 · DATOS -->
+    <section class="scene" data-cap="Cada número con su incertidumbre y su unidad. La predicción firmada, junto a la medida.">
+      <div class="kick">Cómo enseñar los datos</div>
+      <h2>Cuatro gráficas, cinco hábitos</h2>
+      <div class="grid2">
+        <div class="panel st1">
+          <h3>Las 4 gráficas que lo sostienen todo</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <svg viewBox="0 0 200 110"><rect x="6" y="6" width="188" height="98" rx="8" fill="#141d44" stroke="#3a4780"/><path d="M20,90 C70,90 120,25 185,25" fill="none" stroke="#3fd6ff" stroke-width="3"/><text x="14" y="99" fill="#9aa7c7" font-size="9">SE vs a/λ</text></svg>
+            <svg viewBox="0 0 200 110"><rect x="6" y="6" width="188" height="98" rx="8" fill="#141d44" stroke="#3a4780"/><path d="M20,95 L185,45" fill="none" stroke="#ffc24b" stroke-width="3"/><text x="14" y="99" fill="#9aa7c7" font-size="9">tubo vs largo</text></svg>
+            <svg viewBox="0 0 200 110"><rect x="6" y="6" width="188" height="98" rx="8" fill="#141d44" stroke="#3a4780"/><path d="M20,95 C90,95 140,25 185,22" fill="none" stroke="#4be3a4" stroke-width="3"/><text x="14" y="99" fill="#9aa7c7" font-size="9">P/P₀ vs cos²θ</text></svg>
+            <svg viewBox="0 0 200 110"><rect x="6" y="6" width="188" height="98" rx="8" fill="#141d44" stroke="#3a4780"/><rect x="30" y="60" width="24" height="32" fill="#ff6b9d"/><rect x="80" y="40" width="24" height="52" fill="#ff6b9d"/><rect x="130" y="22" width="24" height="70" fill="#ff6b9d"/><text x="14" y="99" fill="#9aa7c7" font-size="9">selectividad vs fondo</text></svg>
+          </div>
+        </div>
+        <div class="panel st4">
+          <h3>Lo que el jurado nota</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:16.5px;color:#dbe4ff">
+            <li class="hb st5">1. Números con incertidumbre (media ± σ) y unidad</li>
+            <li class="hb st6">2. Predicción firmada y fechada junto a la medida</li>
+            <li class="hb st7">3. Controles antes del resultado (tapa ciega, P₀)</li>
+            <li class="hb st8">4. Lo que no salió, contado sin miedo</li>
+            <li class="hb st9">5. «&gt; X dB» también es un resultado</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · PREGUNTAS -->
+    <section class="scene" data-cap="Respuesta buena: corta, empieza por la idea y termina con un dato.">
+      <div class="kick">Preguntas del jurado</div>
+      <h2>Idea primero, dato después</h2>
+      <div class="bubbles">
+        <div class="bub q st1">¿Por qué no usáis un medidor profesional?</div>
+        <div class="bub a st2">El RSSI del ESP32 no está calibrado, pero solo usamos diferencias: σ = ___ dB de repetibilidad.</div>
+        <div class="bub q st3">¿Por qué no coincide con la teoría?</div>
+        <div class="bub a st4">El modelo supone tubo infinito y onda plana; coincide la tendencia y el orden de magnitud.</div>
+        <div class="bub q st5">¿Protege los datos?</div>
+        <div class="bub a st6">No: con WPA2/WPA3 ya van cifrados. Hace más difícil llegar a la red desde fuera.</div>
+        <div class="bub a st7" style="background:#2a2450;border-color:rgba(255,194,75,.4)">«No lo hemos medido; lo comprobaríamos así…»</div>
+      </div>
+    </section>
+
+    <!-- 11 · INGLÉS -->
+    <section class="scene" data-cap="Según las bases de 2026, la defensa también se hace en inglés.">
+      <div class="kick" style="color:var(--amber)">The defense in English</div>
+      <h2>1 minuto en inglés</h2>
+      <div class="panel st1" style="flex:1;justify-content:center;max-width:1000px">
+        <p style="font-size:23px;line-height:1.6;font-style:italic;color:#e8eeff">
+          “Our question is simple: <span style="color:var(--cyan)">why does the same metal block some radio waves and let others through?</span>
+          A wave passes through a hole only if the hole is larger than half its wavelength:
+          about <b style="color:var(--amber)">61 mm</b> for 2.4 GHz and <b style="color:var(--amber)">29 mm</b> for 5 GHz.”
+        </p>
+        <div class="chips">
+          <span class="chip st2">wavelength</span><span class="chip st3">cut-off frequency</span>
+          <span class="chip st4">evanescent wave</span><span class="chip st5">wire grid</span>
+          <span class="chip st6">honeycomb</span><span class="chip st7">uncertainty</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · ERRORES -->
+    <section class="scene" data-cap="Cada error resta confianza; cada alternativa suma.">
+      <div class="kick">Errores que hay que evitar</div>
+      <h2>Ocho formas de restar (y qué hacer)</h2>
+      <div class="errs">
+        <div class="err st1"><span class="x">✗</span><span>Dar previstos como si fueran medidas → «medimos ___, prevíamos ___»</span></div>
+        <div class="err st2"><span class="x">✗</span><span>Decir que el panal «protege los datos» → «dificulta llegar a la red»</span></div>
+        <div class="err st3"><span class="x">✗</span><span>Ocultar que frena el móvil → decirlo antes de que pregunten</span></div>
+        <div class="err st4"><span class="x">✗</span><span>Confundir «2G» del router con el 2G móvil → «la red de 2,4 GHz»</span></div>
+        <div class="err st5"><span class="x">✗</span><span>Leer el guion → hablar con las gráficas y los objetos</span></div>
+        <div class="err st6"><span class="x">✗</span><span>Fórmulas sin enseñar nada → primero demostración, después fórmula</span></div>
+        <div class="err st7"><span class="x">✗</span><span>Números sin unidad ni incertidumbre → «___ ± ___ dB»</span></div>
+        <div class="err st8"><span class="x">✗</span><span>Inventar una respuesta → «no lo hemos medido; lo comprobaríamos así…»</span></div>
+      </div>
+    </section>
+
+    <!-- 13 · CIERRE -->
+    <section class="scene" data-cap="Con el directo fallando también: vídeo y gráficas como plan B.">
+      <div class="kick">Ensayos y plan B</div>
+      <h2>Cinco ensayos, y a por ello</h2>
+      <div class="checks">
+        <div class="check st1"><i>✓</i>Ensayo 1 — cada parte, cronometrada, delante del equipo</div>
+        <div class="check st2"><i>✓</i>Ensayo 2 — la defensa completa de 10 min con la demostración</div>
+        <div class="check st3"><i>✓</i>Ensayo 3 — delante de un falso jurado con preguntas reales</div>
+        <div class="check st4"><i>✓</i>Ensayo 4 — resumen en inglés y tres preguntas en inglés</div>
+        <div class="check st5"><i>✓</i>Ensayo 5 — con el directo fallando: solo vídeo y gráficas</div>
+      </div>
+      <div class="final">«Un hueco deja pasar una onda solo si cabe.» — Suerte ante el jurado</div>
+    </section>
+
+    <!-- chrome -->
+    <div id="chrome">
+      <button id="btnPlay" title="Reproducir / pausar">▶</button>
+      <button id="btnPrev" title="Escena anterior">⏮</button>
+      <button id="btnNext" title="Escena siguiente">⏭</button>
+      <div id="bar"><div id="barFill"></div></div>
+      <span id="time">0:00 / 0:00</span>
+      <div id="dots"></div>
+      <button id="btnFs" title="Pantalla completa">⛶</button>
+    </div>
+
+    <div id="start">
+      <div class="playBtn">▶</div>
+      <h3>Cómo defender el proyecto ante el jurado</h3>
+      <p>Vídeo animado con voz de IA · 13 escenas · ≈ 5 min<br>Pulsa para reproducir (el navegador necesita un clic para activar el audio)</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const NARRATION = __NARRATION_DATA__;
+</script>
+<script>
+(function(){
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const dots = document.getElementById('dots');
+  const tag = document.getElementById('sceneTag');
+  const timeEl = document.getElementById('time');
+  const barFill = document.getElementById('barFill');
+  const bar = document.getElementById('bar');
+  const btnPlay = document.getElementById('btnPlay');
+  const start = document.getElementById('start');
+  const stageBox = document.getElementById('stageBox');
+  let idx = -1, playing = false, audio = null;
+  const audios = NARRATION.map(n => { const a = new Audio(n.src); a.preload = 'auto'; return a; });
+
+  NARRATION.forEach((n,i) => {
+    const d = document.createElement('i');
+    d.title = 'Escena ' + (i+1);
+    d.addEventListener('click', () => { goTo(i); if (playing) playScene(i); });
+    dots.appendChild(d);
+  });
+
+  const total = () => audios.reduce((s,a) => s + (a.duration || NARRATION[audios.indexOf(a)].dur || 0) + 0.8, 0);
+  const elapsed = () => audios.reduce((s,a,i) => i < idx ? s + (a.duration || NARRATION[i].dur) + 0.8 : s, 0) + (audio ? audio.currentTime : 0);
+
+  function fmt(t){ t = Math.max(0, t|0); return (t/60|0) + ':' + String(t%60).padStart(2,'0'); }
+
+  function activate(i){
+    scenes.forEach((s,j) => {
+      s.classList.remove('active');
+      if (j === i) { void s.offsetWidth; s.classList.add('active'); }
+    });
+    Array.from(dots.children).forEach((d,j) => d.classList.toggle('on', j === i));
+    tag.textContent = 'ESCENA ' + (i+1) + ' / ' + scenes.length;
+  }
+
+  function stopAudio(){ if (audio) { audio.pause(); } }
+
+  function playScene(i){
+    stopAudio();
+    idx = i;
+    activate(i);
+    audio = audios[i];
+    audio.currentTime = 0;
+    audio.play().catch(()=>{});
+  }
+
+  function next(){
+    if (idx + 1 >= scenes.length) { playing = false; btnPlay.textContent = '▶'; stopAudio(); idx = scenes.length - 1; return; }
+    playScene(idx + 1);
+  }
+
+  function goTo(i){ stopAudio(); idx = i; activate(i); }
+
+  audios.forEach((a,i) => a.addEventListener('ended', () => { if (playing && i === idx) setTimeout(next, 800); }));
+
+  btnPlay.addEventListener('click', () => {
+    if (playing) { playing = false; stopAudio(); btnPlay.textContent = '▶'; }
+    else {
+      playing = true; btnPlay.textContent = '⏸';
+      if (idx < 0) playScene(0); else { activate(idx); audio = audios[idx]; audio.play().catch(()=>{}); }
+    }
+  });
+  document.getElementById('btnNext').addEventListener('click', () => { goTo(Math.min(scenes.length-1, idx+1)); if (playing) playScene(idx); });
+  document.getElementById('btnPrev').addEventListener('click', () => { goTo(Math.max(0, idx-1)); if (playing) playScene(idx); });
+  document.getElementById('btnFs').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else stageBox.requestFullscreen && stageBox.requestFullscreen();
+  });
+  bar.addEventListener('click', e => {
+    const r = bar.getBoundingClientRect();
+    const frac = (e.clientX - r.left) / r.width;
+    let target = frac * total(), acc = 0;
+    for (let i = 0; i < audios.length; i++) {
+      const d = (audios[i].duration || NARRATION[i].dur) + 0.8;
+      if (target < acc + d) { goTo(i); if (playing) playScene(i); break; }
+      acc += d;
+    }
+  });
+  start.addEventListener('click', () => {
+    start.classList.add('hidden');
+    playing = true; btnPlay.textContent = '⏸';
+    playScene(0);
+  });
+
+  (function tick(){
+    if (playing && audio) {
+      barFill.style.width = Math.min(100, elapsed() / total() * 100) + '%';
+      timeEl.textContent = fmt(elapsed()) + ' / ' + fmt(total());
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  activate(0); idx = -1;
+  timeEl.textContent = '0:00 / ' + fmt(total());
+})();
+</script>
+</body>
+</html>

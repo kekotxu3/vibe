@@ -1,0 +1,67 @@
+[
+  {
+    "id": "portada",
+    "file": "scene01-portada.mp3",
+    "dur": 11.74
+  },
+  {
+    "id": "idea",
+    "file": "scene02-idea.mp3",
+    "dur": 16.03
+  },
+  {
+    "id": "pregunta",
+    "file": "scene03-pregunta.mp3",
+    "dur": 16.97
+  },
+  {
+    "id": "caja",
+    "file": "scene04-caja.mp3",
+    "dur": 24.12
+  },
+  {
+    "id": "numeros",
+    "file": "scene05-numeros.mp3",
+    "dur": 35.69
+  },
+  {
+    "id": "rejilla",
+    "file": "scene06-rejilla.mp3",
+    "dur": 27.84
+  },
+  {
+    "id": "edificio",
+    "file": "scene07-edificio.mp3",
+    "dur": 23.64
+  },
+  {
+    "id": "estructura",
+    "file": "scene08-estructura.mp3",
+    "dur": 23.23
+  },
+  {
+    "id": "datos",
+    "file": "scene09-datos.mp3",
+    "dur": 17.57
+  },
+  {
+    "id": "jurado",
+    "file": "scene10-jurado.mp3",
+    "dur": 13.3
+  },
+  {
+    "id": "ingles",
+    "file": "scene11-ingles.mp3",
+    "dur": 19.7
+  },
+  {
+    "id": "errores",
+    "file": "scene12-errores.mp3",
+    "dur": 20.9
+  },
+  {
+    "id": "cierre",
+    "file": "scene13-cierre.mp3",
+    "dur": 20.38
+  }
+]

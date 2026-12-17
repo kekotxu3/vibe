@@ -1,0 +1,58 @@
+{
+  "title": "Cómo defender el proyecto ante el jurado",
+  "subtitle": "Exporecerca · Guía animada",
+  "scenes": [
+    {
+      "id": "portada",
+      "narration": "Cómo defender el proyecto ante el jurado. Diez minutos, cuatro personas y una sola idea que el jurado debe recordar. Esta es la guía animada, paso a paso."
+    },
+    {
+      "id": "idea",
+      "narration": "El jurado tiene que salir con una idea: un hueco en un metal deja pasar una onda solo si cabe. Y la hemos medido, entendido y usado para que el WiFi de dos coma cuatro gigahercios no salga de un edificio. Todo lo demás apoya esa frase."
+    },
+    {
+      "id": "pregunta",
+      "narration": "La pregunta de partida: ¿por qué un mismo metal frena unas ondas y deja pasar otras? A dos coma cuatro gigahercios, la onda mide ciento veintitrés milímetros. A cinco gigahercios, cincuenta y ocho. Esa diferencia lo cambia todo."
+    },
+    {
+      "id": "caja",
+      "narration": "Primera parte: la caja y los tubos. Una onda pasa por un hueco si su lado es mayor que la mitad de su longitud de onda. Si no cabe, se apaga dentro del tubo. Para nuestras bandas, la frontera está en sesenta y un milímetros y en veintinueve. Y en el tubo, la onda de dos coma cuatro se apaga a razón de cero coma cincuenta y nueve decibelios por milímetro."
+    },
+    {
+      "id": "numeros",
+      "narration": "Los números que todo el equipo sabe de memoria. Longitud de onda: ciento veintitrés y cincuenta y ocho milímetros. Frontera de paso: sesenta y uno y veintinueve. Atenuación en el tubo: cero coma cincuenta y nueve decibelios por milímetro. Rango dinámico de la caja: más de cuarenta decibelios. Repetibilidad: menos de uno. Ley de Malus: pendiente uno. Tres rejillas: un cuarto de la potencia. Y selectividad del panal: unos veinte decibelios."
+    },
+    {
+      "id": "rejilla",
+      "narration": "Segunda parte: la rejilla de alambre. El WiFi se polariza como la luz y cumple la ley de Malus. Con los hilos paralelos al campo, la señal casi desaparece. Con los hilos perpendiculares, pasa. Y la paradoja: dos rejillas cruzadas no dejan pasar nada, pero con una tercera a cuarenta y cinco grados vuelve un cuarto de la señal. Por eso el filtro del edificio necesita celdas cuadradas."
+    },
+    {
+      "id": "edificio",
+      "narration": "Tercera parte: el edificio. Un panal de celdas cuadradas de cuarenta y un milímetros, entre las dos fronteras. Con cuarenta milímetros de fondo, deja dentro la red de dos coma cuatro y deja pasar la de cinco, con una selectividad de unos veinte decibelios. Y límites honestos: no protege los datos, también frena el móvil, y solo tapa lo que cubre."
+    },
+    {
+      "id": "estructura",
+      "narration": "La defensa dura diez minutos. Minuto cero a uno: la pregunta. De uno a cuatro: la caja y los tubos. De cuatro a seis: la rejilla. De seis a nueve: el edificio. Y el último minuto, el cierre. Cada persona defiende una parte, y todas saben responder de todas."
+    },
+    {
+      "id": "datos",
+      "narration": "Cuatro gráficas sostienen toda la defensa. Y cinco hábitos que el jurado nota: cada número con su incertidumbre, la predicción firmada junto a la medida, los controles antes del resultado, lo que no salió contado sin miedo, y los valores mayores que tal decibelios como resultado."
+    },
+    {
+      "id": "jurado",
+      "narration": "Las preguntas del jurado. La respuesta buena es corta, empieza por la idea y termina con un dato. Y si no se sabe algo, se dice: no lo hemos medido; lo comprobaríamos así."
+    },
+    {
+      "id": "ingles",
+      "narration_en": "The defense is also given in English. Our question is simple: why does the same metal block some radio waves and let others through? A wave passes through a hole only if the hole is larger than half its wavelength: about 61 millimeters for 2.4 gigahertz, and 29 for 5."
+    },
+    {
+      "id": "errores",
+      "narration": "Errores que hay que evitar. No dar los valores previstos como si fueran medidas. No decir que el panal protege los datos. No ocultar que también frena el móvil. No leer el guion. No dejar que hable solo una persona. Y nunca inventar una respuesta."
+    },
+    {
+      "id": "cierre",
+      "narration": "Ensayad cinco veces: cada parte por separado, la defensa completa, delante de un falso jurado, en inglés, y con el directo fallando a propósito. Llevad los datos grabados y las gráficas impresas. Y recordad: un hueco deja pasar una onda solo si cabe. Suerte ante el jurado."
+    }
+  ]
+}
